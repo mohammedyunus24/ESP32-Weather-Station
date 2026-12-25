@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "author": "Arvind Patil",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 71.3,
+      "left": -64.2,
+      "rotate": 90,
+      "attrs": {}
+    },
+    { "type": "chip-bme280", "id": "chip1", "top": 164.22, "left": 177.6, "attrs": {} },
+    {
+      "type": "wokwi-lcd2004",
+      "id": "lcd1",
+      "top": -99.2,
+      "left": 44,
+      "attrs": { "pins": "i2c" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX0", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX0", "$serialMonitor:TX", "", [] ],
+    [ "chip1:VCC", "esp:3V3", "red", [ "h-38.4", "v76.8", "h-192" ] ],
+    [ "chip1:GND", "esp:GND.1", "black", [ "h-9.6", "v86.4", "h-144" ] ],
+    [ "lcd1:GND", "esp:GND.2", "black", [ "h-105.6", "v192" ] ],
+    [ "lcd1:VCC", "esp:VIN", "red", [ "h-67.2", "v19.3" ] ],
+    [ "chip1:SDA", "esp:D21", "green", [ "v115.2", "h-276.59", "v-57.6", "h19.2" ] ],
+    [ "chip1:SCL", "esp:D22", "green", [ "h21.01", "v48", "h0", "v86.4", "h-249.6", "v9.6" ] ],
+    [ "lcd1:SDA", "esp:D21", "green", [ "h-28.8", "v96.2" ] ],
+    [ "lcd1:SCL", "esp:D22", "green", [ "h-19.2", "v125.1", "h38.4" ] ]
+  ],
+  "dependencies": {}
+}
